@@ -1,16 +1,335 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <!-- 声明编码，防止中文乱码 -->
-    <meta charset="UTF-8">
-    <!-- 适配手机端 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 网页标题，浏览器标签上显示 -->
-    <title>我的第一个网页</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的第一个网页 · 美化版</title>
+    <!-- 使用 Google Font 提升字体质感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+    <style>
+        /* 全局重置 & 柔光背景 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #f8f4ff 0%, #e9e3f5 100%);
+            padding: 24px;
+            /* 增加一点背景微动感 */
+            background-attachment: fixed;
+        }
+
+        /* 主卡片 – 毛玻璃效果 */
+        .glass-card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border-radius: 48px;
+            padding: 40px 36px;
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.25),
+                inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 40px 70px -18px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 标题区域 */
+        .header {
+            margin-bottom: 28px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #3b2b5e, #6b4c9a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .header .badge {
+            background: rgba(107, 76, 154, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #4a3770;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.2px;
+        }
+
+        .sub {
+            font-size: 1.1rem;
+            color: #3f3357;
+            margin-top: -8px;
+            margin-bottom: 32px;
+            padding-left: 4px;
+            font-weight: 400;
+            opacity: 0.8;
+            border-left: 3px solid #8b74b9;
+            padding-left: 16px;
+        }
+
+        /* 图片区域 —— 优雅圆角 + 柔和阴影 */
+        .image-section {
+            margin-bottom: 36px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.12);
+            transition: box-shadow 0.3s ease;
+            background: #f2ecfc;
+        }
+
+        .image-section:hover {
+            box-shadow: 0 16px 40px -10px rgba(72, 45, 112, 0.25);
+        }
+
+        .image-section img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .image-section:hover img {
+            transform: scale(1.01);
+        }
+
+        /* 图片占位说明 – 当图片无法加载时显示优雅占位 */
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(130deg, #d9cef0, #c6b7e6);
+            color: #3b2b5e;
+            min-height: 180px;
+            padding: 20px;
+            font-weight: 500;
+            gap: 8px;
+        }
+
+        .image-placeholder span {
+            font-size: 2.8rem;
+            opacity: 0.6;
+        }
+
+        /* 链接卡片 – 整洁列表 */
+        .links-section {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 24px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-top: 8px;
+        }
+
+        .links-section h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #4d3a6e;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .links-section h2::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, #b09ad0, transparent);
+        }
+
+        .link-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: #2b1f3f;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #b69edb;
+            box-shadow: 0 8px 20px -8px rgba(72, 45, 112, 0.2);
+            transform: translateX(6px) scale(1.01);
+            color: #2f1d4e;
+        }
+
+        .link-item .link-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+            width: 32px;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .link-item .link-text {
+            flex: 1;
+        }
+
+        .link-item .link-arrow {
+            opacity: 0.4;
+            font-size: 1.2rem;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .link-item:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        /* 空状态提示（作为占位） */
+        .link-item.empty {
+            opacity: 0.6;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.25);
+            border-style: dashed;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .link-item.empty .link-icon {
+            opacity: 0.3;
+        }
+
+        /* 小屏优化 */
+        @media (max-width: 500px) {
+            .glass-card {
+                padding: 28px 18px;
+                border-radius: 32px;
+            }
+            .header h1 {
+                font-size: 2.1rem;
+            }
+            .sub {
+                font-size: 1rem;
+                padding-left: 12px;
+            }
+            .links-section {
+                padding: 18px 16px;
+            }
+            .link-item {
+                padding: 10px 16px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- 网页里看得见的内容都写在body里面 -->
-    <h1>你好，网页！</h1>
-    <p>这是一个最基础的网页示例</p>
+    <div class="glass-card">
+        <!-- 标题 + 小标签 -->
+        <div class="header">
+            <h1>✨ 你好，网页</h1>
+            <span class="badge">✦ 美化版</span>
+        </div>
+        <div class="sub">
+            <span style="font-weight: 500;">一个干净、有呼吸感的卡片</span> · 图片 &amp; 链接接口
+        </div>
+
+        <!-- ========= 图片区域 ========= -->
+        <div class="image-section">
+            <!-- 
+                将 src 替换为你自己的图片链接即可。
+                如果图片加载失败，会显示优雅的占位文字。
+            -->
+            <img 
+                src="https://picsum.photos/800/400?random=1" 
+                alt="随机美景图 – 可替换为你自己的图片" 
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="image-placeholder" style="display: none;">
+                <span>🖼️</span>
+                <p>图片占位 · 请替换 <code>src</code></p>
+                <small style="opacity:0.7;">支持 JPG / PNG / WebP</small>
+            </div>
+        </div>
+
+        <!-- ========= 链接接口 ========= -->
+        <div class="links-section">
+            <h2>🔗 链接接口</h2>
+            <div class="link-grid">
+                <!-- 活链接示例 1 -->
+                <a href="#" class="link-item" target="_blank" rel="noopener">
+                    <span class="link-icon">🌐</span>
+                    <span class="link-text">我的个人网站</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <!-- 活链接示例 2 -->
+                <a href="#" class="link-item" target="_blank" rel="noopener">
+                    <span class="link-icon">📘</span>
+                    <span class="link-text">项目文档</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <!-- 活链接示例 3 (可替换为任何链接) -->
+                <a href="#" class="link-item" target="_blank" rel="noopener">
+                    <span class="link-icon">🛠️</span>
+                    <span class="link-text">GitHub 仓库</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <!-- 额外一个“占位”链接，展示空状态样式（同样可替换） -->
+                <a href="#" class="link-item" target="_blank" rel="noopener">
+                    <span class="link-icon">📎</span>
+                    <span class="link-text">更多资源 (可编辑)</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <!-- 
+                    如果你想要显示“空状态”占位，把下面注释取消即可：
+                    <div class="link-item empty">
+                        <span class="link-icon">➕</span>
+                        <span class="link-text">添加你的链接</span>
+                        <span class="link-arrow">·</span>
+                    </div>
+                -->
+            </div>
+            <!-- 小提示：替换链接只需修改 href 和文字 -->
+            <div style="margin-top: 16px; font-size: 0.75rem; color: #5b4a78; opacity: 0.6; text-align: right; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 14px;">
+                ⚡ 点击链接跳转 · 修改 <code>href</code> 即可更换地址
+            </div>
+        </div>
+    </div>
 </body>
 </html>
